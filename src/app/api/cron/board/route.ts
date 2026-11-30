@@ -2,7 +2,7 @@ import { refreshBoard } from "@/lib/pipeline";
 
 export const maxDuration = 120;
 
-// Vercel Cron calls this every 15 minutes with `Authorization: Bearer $CRON_SECRET`.
+// Vercel Cron calls this every hour with `Authorization: Bearer $CRON_SECRET`.
 export async function GET(req: Request) {
   const secret = process.env.CRON_SECRET;
   const authorised = secret ? req.headers.get("authorization") === `Bearer ${secret}` : process.env.NODE_ENV !== "production";

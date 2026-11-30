@@ -9,7 +9,7 @@ import { MODELS, type AnalyzeEvent, type BoardRow, type BoardSnapshot, type Mark
 const BOARD_SIZE = 16;
 const BOARD_KEY = "board:v1";
 const BOARD_LOCK = "board:lock";
-const BOARD_STALE_MS = 25 * 60e3;
+const BOARD_STALE_MS = 75 * 60e3;
 const DAY = 86_400;
 
 // ---------- evidence (shared, 30 min) ----------

@@ -4,7 +4,6 @@ export const COLOR: Record<ModelId | "market", string> = {
   market: "var(--market)",
   decisions: "var(--decisions)",
   jev: "var(--jev)",
-  clef: "var(--clef)",
 };
 
 // POST and yield each NDJSON event as it arrives. Aborting cancels the reader

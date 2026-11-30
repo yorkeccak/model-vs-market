@@ -75,7 +75,7 @@ export function ModelLogo({
       height={size}
       unoptimized
       loading="eager"
-      className={`max-w-none shrink-0 rounded-full bg-white object-contain ${model === "clef" ? "p-[1.5px]" : ""} ${className}`}
+      className={`max-w-none shrink-0 rounded-full bg-white object-contain ${className}`}
       style={{ width: size, height: size, boxShadow: ring ? `0 0 0 1.5px ${COLOR[model]}, 0 0 10px ${COLOR[model]}` : undefined }}
     />
   );

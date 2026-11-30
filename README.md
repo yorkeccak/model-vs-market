@@ -4,9 +4,9 @@
 
 The best way to test AI decision models: make them predict the future.
 
-Three decision models (OpenAI Decisions, TypeSafe Jev, Cloudflare Clef) read recent news, never the odds, and put a probability on any question. The site compares them with live Polymarket and Kalshi prices and replays how each model changed its mind, article by article.
+Two decision models (OpenAI Decisions and TypeSafe Jev) read recent news, never the odds, and put a probability on any question. The site compares them with live Polymarket and Kalshi prices and replays how each model changed its mind, article by article.
 
-![Model vs Market: three AI decision models priced against live prediction markets](docs/screenshot.png)
+![Model vs Market: AI decision models priced against live prediction markets](docs/screenshot.png)
 
 ## Run it
 
@@ -16,12 +16,11 @@ cp .env.example .env.local   # add your keys
 pnpm dev
 ```
 
-| Key                                             | Used for               | Get one                                                                                                     |
-| ----------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `OPENAI_API_KEY`                                | OpenAI Decisions API   | [platform.openai.com/api-keys](https://platform.openai.com/api-keys)                                        |
-| `VALYU_API_KEY`                                 | Search API             | [platform.valyu.ai](https://platform.valyu.ai)                                                              |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | Clef on Workers AI     | [dash.cloudflare.com/profile/api-tokens](https://dash.cloudflare.com/profile/api-tokens) (Workers AI token) |
-| `TYPESAFE_API_KEY` **or** `AI_GATEWAY_API_KEY`  | Jev (either one works) | [typesafe.ai](https://typesafe.ai) or [Vercel AI Gateway](https://vercel.com/ai-gateway)                    |
+| Key                                            | Used for               | Get one                                                                                  |
+| ---------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------- |
+| `OPENAI_API_KEY`                               | OpenAI Decisions API   | [platform.openai.com/api-keys](https://platform.openai.com/api-keys)                     |
+| `VALYU_API_KEY`                                | Search API             | [platform.valyu.ai](https://platform.valyu.ai)                                           |
+| `TYPESAFE_API_KEY` **or** `AI_GATEWAY_API_KEY` | Jev (either one works) | [typesafe.ai](https://typesafe.ai) or [Vercel AI Gateway](https://vercel.com/ai-gateway) |
 
 Jev uses TypeSafe's API directly when `TYPESAFE_API_KEY` is set, otherwise it goes through Vercel AI Gateway.
 
@@ -39,7 +38,7 @@ All evidence comes from [Valyu](https://platform.valyu.ai), the search and resea
 
 Import the repo into [Vercel](https://vercel.com/new) and add the keys above, plus `CRON_SECRET` (any long random string).
 
-- The board refreshes every 15 minutes via Vercel Cron (`vercel.json`) and is shared by every visitor through the Vercel Runtime Cache.
+- The board refreshes every hour via Vercel Cron (`vercel.json`) and is shared by every visitor through the Vercel Runtime Cache.
 - Answers are cached for 30 minutes, and new questions are rate limited per IP. `MAX_DAILY_ANALYSES` caps fresh analyses per day (default 10,000).
 
 ## Stack

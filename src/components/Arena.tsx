@@ -7,7 +7,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, use
 import { COLOR, consensus, okPreds, timeAgo, type Preds } from "@/lib/client";
 import { REPO_URL, VALYU_URL } from "@/lib/site";
 import { track } from "@/lib/track";
-import { MODELS, MODEL_META, type BoardSnapshot, type Market, type PublicSource } from "@/lib/types";
+import { MODELS, MODEL_META, type BoardSnapshot, type Market, type ModelId, type PublicSource } from "@/lib/types";
 import { Detail, type DetailTarget } from "./Detail";
 import { ValyuLockup, ValyuMark } from "./ValyuLogo";
 import { Fav, MarketIcon, ModelLogo } from "./Icon";
@@ -40,7 +40,7 @@ export function Arena({ initial }: { initial: BoardSnapshot | null }) {
     };
   }, []);
 
-  // Everyone shares one board, refreshed on the server every 15 minutes. Refreshing here only
+  // Everyone shares one board, refreshed on the server every hour. Refreshing here only
   // re-reads that snapshot, so it never triggers model calls. Poll quickly while the first board builds.
   const refresh = useCallback(() => startRefresh(() => router.refresh()), [router]);
   useEffect(() => {
@@ -127,12 +127,9 @@ export function Arena({ initial }: { initial: BoardSnapshot | null }) {
                   <h1 className="rise text-[30px] leading-[1.05] font-semibold tracking-[-0.03em] md:text-[48px]">
                     Can AI out-guess the market?
                   </h1>
-                  <p
-                    className="rise mt-2 max-w-[600px] text-[15px] text-[var(--muted)] md:text-[17px]"
-                    style={{ animationDelay: "0.1s" }}
-                  >
-                    Decision models from <Brand m="decisions" />, <Brand m="jev" /> and <Brand m="clef" /> read today&apos;s news, never the
-                    odds, and put a probability on any question. Then we compare them with real-money markets.
+                  <p className="rise mt-2 max-w-[600px] text-[15px] text-[var(--muted)] md:text-[17px]" style={{ animationDelay: "0.1s" }}>
+                    Decision models from <Brand m="decisions" /> and <Brand m="jev" /> read today&apos;s news, never the odds, and put a
+                    probability on any question. Then we compare them with real-money markets.
                   </p>
                 </div>
               </div>
@@ -144,9 +141,7 @@ export function Arena({ initial }: { initial: BoardSnapshot | null }) {
         </div>
       </section>
 
-      <section
-        className="surface relative overflow-hidden rounded-[20px] md:min-h-0"
-      >
+      <section className="surface relative overflow-hidden rounded-[20px] md:min-h-0">
         <AnimatePresence initial={false}>
           {detail ? (
             <Detail key={"market" in detail ? detail.market.id : detail.question} target={detail} onClose={close} />
@@ -197,7 +192,7 @@ export function Arena({ initial }: { initial: BoardSnapshot | null }) {
   );
 }
 
-function Brand({ m }: { m: "decisions" | "jev" | "clef" }) {
+function Brand({ m }: { m: ModelId }) {
   return (
     <span className="inline-flex items-baseline gap-1.5 whitespace-nowrap text-[var(--text)]">
       <ModelLogo model={m} size={17} className="relative top-[3px]" />
@@ -273,7 +268,10 @@ function Field({ rows, onOpen }: { rows: Row[]; onOpen: (r: Row) => void }) {
           {visible
             ? visible.map((r, i) => <Lane key={r.market.id} row={r} index={i} onOpen={() => onOpen(r)} />)
             : Array.from({ length: count }).map((_, i) => (
-                <li key={i} className={`grid h-[84px] items-center gap-x-6 border-b md:h-auto border-[var(--line)] px-4 last:border-b-0 md:px-5 ${COLS}`}>
+                <li
+                  key={i}
+                  className={`grid h-[84px] items-center gap-x-6 border-b md:h-auto border-[var(--line)] px-4 last:border-b-0 md:px-5 ${COLS}`}
+                >
                   <span className="flex items-center gap-3">
                     <span className="h-8 w-8 rounded-[9px] bg-white/[0.04]" />
                     <span className="scan h-3 w-3/4 rounded bg-white/[0.04]" style={{ animationDelay: `${i * 80}ms` }} />
@@ -296,7 +294,7 @@ function Lane({ row, index, onOpen }: { row: Row; index: number; onOpen: () => v
   const pts = edge === null ? null : Math.round(edge * 100);
   const end = market.endDate ? new Date(market.endDate).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "";
   const delay = Math.min(index, 14) * 0.06;
-  const tone = pts === null || Math.abs(pts) < 8 ? "var(--muted)" : pts > 0 ? "var(--decisions)" : "var(--clef)";
+  const tone = pts === null || Math.abs(pts) < 8 ? "var(--muted)" : pts > 0 ? "var(--decisions)" : "var(--down)";
 
   return (
     <motion.li
