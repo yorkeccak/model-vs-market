@@ -24,7 +24,7 @@ export async function allow(subject: string, limits: Limit[]): Promise<boolean> 
   return true;
 }
 
-// Uncached analyses cost real money (search + 27 model calls). Per IP, and a global daily cap.
+// Uncached analyses cost real money (search + up to 18 model calls). Per IP, and a global daily cap.
 export const ANALYZE_LIMITS: Limit[] = [
   { name: "analyze-10m", limit: 30, windowSec: 600 },
   { name: "analyze-day", limit: 200, windowSec: 86_400 },

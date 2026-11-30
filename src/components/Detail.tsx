@@ -18,7 +18,7 @@ const ease = [0.65, 0, 0.35, 1] as const;
 export function Detail({ target, onClose }: { target: DetailTarget; onClose: () => void }) {
   const [market, setMarket] = useState<Market | null | undefined>("market" in target ? target.market : undefined);
   const [sources, setSources] = useState<PublicSource[] | null>(null);
-  const [steps, setSteps] = useState<Steps>({ decisions: [], jev: [], clef: [] });
+  const [steps, setSteps] = useState<Steps>({ decisions: [], jev: [] });
   const [fatal, setFatal] = useState<string | null>(null);
   const [skipped, setSkipped] = useState<ModelId[]>([]);
   const [attempt, setAttempt] = useState(0);
@@ -79,7 +79,7 @@ export function Detail({ target, onClose }: { target: DetailTarget; onClose: () 
     setFatal(null);
     setSkipped([]);
     setSources(null);
-    setSteps({ decisions: [], jev: [], clef: [] });
+    setSteps({ decisions: [], jev: [] });
     setDone(false);
     setPlay(-1);
     setAttempt((a) => a + 1);
@@ -285,7 +285,9 @@ export function Detail({ target, onClose }: { target: DetailTarget; onClose: () 
                   )
                 ) : (
                   <span className="dots">
-                    {sources ? `${n} articles found. Asking 3 models ${(n + 1) * 3} times` : "Searching the news with Valyu"}
+                    {sources
+                      ? `${n} articles found. Asking ${MODELS.length} models ${(n + 1) * MODELS.length} times`
+                      : "Searching the news with Valyu"}
                   </span>
                 )}
               </motion.span>
@@ -426,7 +428,7 @@ function Chart({ n, sources, market, play, done, at, delta, onScrub }: ChartProp
   const calloutW = Math.min(360, w - 24);
   const calloutLeft = Math.max(12, Math.min(w - calloutW - 12, x(cursor) - calloutW / 2));
 
-  // Keep the three value labels at the playhead from colliding.
+  // Keep the value labels at the playhead from colliding.
   const heads = MODELS.map((m) => ({ m, p: at(m, cursor) })).filter((hd): hd is { m: ModelId; p: number } => hd.p !== undefined);
   const labelY = new Map<ModelId, number>();
   let last = -Infinity;
@@ -627,7 +629,7 @@ function Chart({ n, sources, market, play, done, at, delta, onScrub }: ChartProp
         <div className="absolute inset-0 grid place-items-center">
           <div className="text-center">
             <div className="text-[14px] text-[var(--muted)]">
-              {sources === null ? "Searching the last 60 days of news" : `Asking 3 models ${(n + 1) * 3} times`}
+              {sources === null ? "Searching the last 60 days of news" : `Asking ${MODELS.length} models ${(n + 1) * MODELS.length} times`}
             </div>
             <div className="scan mx-auto mt-3 h-px w-56 rounded bg-[var(--line)]" />
           </div>
@@ -748,7 +750,7 @@ function ErrorState({ message, onRetry, onBack }: { message: string; onRetry: ()
       transition={{ duration: 0.3 }}
     >
       <div className="max-w-[440px] text-center">
-        <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[var(--surface-2)] text-[var(--clef)] shadow-[inset_0_0_0_1px_var(--line)]">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-[var(--surface-2)] text-[var(--down)] shadow-[inset_0_0_0_1px_var(--line)]">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden>
             <path
               d="M12 8v5m0 3.5v.01M10.3 3.9 2.6 17.2A2 2 0 0 0 4.3 20h15.4a2 2 0 0 0 1.7-2.8L13.7 3.9a2 2 0 0 0-3.4 0Z"

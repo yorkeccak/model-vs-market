@@ -36,16 +36,6 @@ async function decisions(state: string, instructions: string) {
   return { p: clamp01(answer?.probability), tokens: json.usage?.input_tokens ?? 0 };
 }
 
-// Cloudflare Clef on Workers AI, System One question shape.
-async function clef(state: string, instructions: string) {
-  const json = await postJson(
-    `https://api.cloudflare.com/client/v4/accounts/${process.env.CLOUDFLARE_ACCOUNT_ID}/ai/run/@cf/cloudflare/clef`,
-    { Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}` },
-    { model: "clef", state, questions: { yes: { type: "noul", instructions } } },
-  );
-  return { p: clamp01(json.result?.answers?.yes?.noul), tokens: json.result?.usage?.input_tokens ?? 0 };
-}
-
 // TypeSafe Jev: direct API when TYPESAFE_API_KEY is set, otherwise Vercel AI Gateway.
 async function jev(state: string, instructions: string) {
   if (process.env.TYPESAFE_API_KEY) {
@@ -70,13 +60,12 @@ async function jev(state: string, instructions: string) {
 const impl: Record<ModelId, (state: string, instructions: string) => Promise<{ p: number; tokens: number }>> = {
   decisions,
   jev,
-  clef,
 };
 
 // Per-provider concurrency cap so a board refresh never trips rate limits.
-const limits: Record<ModelId, number> = { decisions: 24, jev: 16, clef: 12 };
-const active: Record<ModelId, number> = { decisions: 0, jev: 0, clef: 0 };
-const queues: Record<ModelId, (() => void)[]> = { decisions: [], jev: [], clef: [] };
+const limits: Record<ModelId, number> = { decisions: 24, jev: 16 };
+const active: Record<ModelId, number> = { decisions: 0, jev: 0 };
+const queues: Record<ModelId, (() => void)[]> = { decisions: [], jev: [] };
 
 async function withSlot<T>(model: ModelId, fn: () => Promise<T>): Promise<T> {
   if (active[model] >= limits[model]) await new Promise<void>((r) => queues[model].push(r));

@@ -1,10 +1,9 @@
-export const MODELS = ["decisions", "jev", "clef"] as const;
+export const MODELS = ["decisions", "jev"] as const;
 export type ModelId = (typeof MODELS)[number];
 
 export const MODEL_META: Record<ModelId, { name: string; maker: string; logo: string; usdPerMTok: number }> = {
   decisions: { name: "Decisions", maker: "OpenAI", logo: "/logos/openai.png", usdPerMTok: 0.1 },
   jev: { name: "Jev", maker: "TypeSafe", logo: "/logos/typesafe.png", usdPerMTok: 0.042 },
-  clef: { name: "Clef", maker: "Cloudflare", logo: "/logos/cloudflare.png", usdPerMTok: 0.24 },
 };
 
 export type Venue = "polymarket" | "kalshi";

@@ -56,7 +56,7 @@ export function Rail({ market, preds, thinking, delay = 0 }: { market: number; p
             initial={{ left: `${market * 100}%`, opacity: 0 }}
             animate={{ left: `${(pred?.p ?? market) * 100}%`, opacity: pred ? 1 : thinking ? 1 : 0 }}
             transition={{ left: { ...fly, delay: delay + 0.5 + i * 0.07 }, opacity: { duration: 0.2, delay: delay + 0.45 } }}
-            style={{ marginTop: (i - 1) * 9 }}
+            style={{ marginTop: (i - (MODELS.length - 1) / 2) * 9 }}
           >
             <span
               className="absolute block -translate-x-1/2 -translate-y-1/2 rounded-full"
