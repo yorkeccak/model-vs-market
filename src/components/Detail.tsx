@@ -3,7 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { COLOR, streamEvents } from "@/lib/client";
-import { SITE_URL, VALYU_URL } from "@/lib/site";
+import { SHARE_URL, VALYU_URL } from "@/lib/site";
 import { track } from "@/lib/track";
 import { MODELS, MODEL_META, type AnalyzeEvent, type Market, type ModelId, type Prediction, type PublicSource } from "@/lib/types";
 import { Fav, MarketIcon, ModelLogo, VenueBadge } from "./Icon";
@@ -157,7 +157,7 @@ export function Detail({ target, onClose }: { target: DetailTarget; onClose: () 
         at(m, n) !== undefined ? `${MODEL_META[m].maker} ${MODEL_META[m].name} ${Math.round(at(m, n)! * 100)}%` : null,
       ),
     ].filter(Boolean);
-    const text = `${question}\n\n${lines.join("\n")}\n\n${SITE_URL.replace(/^https?:\/\//, "")}`;
+    const text = `${question}\n\n${lines.join("\n")}\n\n${SHARE_URL.replace(/^https?:\/\//, "")}`;
     track("Share", { question, venue: market?.venue ?? null });
     window.open(`https://x.com/intent/post?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   };
